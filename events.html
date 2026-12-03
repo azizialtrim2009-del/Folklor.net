@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngjarje & Foto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Ngjarje & Foto</h1>
+        <p>Këtu mund të shfaqësh evente të ndryshme dhe fotot e tyre.</p>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content container">
+        <h2>Galeria e Eventeve</h2>
+        <p>Zgjidh një event për të parë fotot dhe përshkrimet e tij.</p>
+        <a href="index.html" class="btn">⬅ Kthehu në Ballinë</a>
+    </div>
+</section>
+
+<section class="about">
+    <div class="container event-list">
+        <article class="event-card">
+            <a href="events/kercova.html">
+                <img src="images/Kërçova Festë.jpg" alt="Kërçova Festë" />
+                <div class="event-content">
+                    <h3>Kërçova Festë</h3>
+                    <p>Festë me muzikë, vallëzim dhe traditë nga Kërçova.</p>
+                    <small>Kliko për të parë më shumë foto.</small>
+                </div>
+            </a>
+        </article>
+
+        <article class="event-card">
+            <a href="events/qifteli.html">
+                <img src="images/Konaku kercovar lang.png" alt="Qifteli Event" />
+                <div class="event-content">
+                    <h3>Event Qifteli</h3>
+                    <p>Fotot e instrumentit dhe folklorit tradicional shqiptar.</p>
+                    <small>Kliko për të parë më shumë.</small>
+                </div>
+            </a>
+        </article>
+
+        <article class="event-card">
+            <a href="events/musike.html">
+                <img src="images/Konaku Kërcovar.png" alt="Shfaqje Muzikore" />
+                <div class="event-content">
+                    <h3>Shfaqje Muzikore</h3>
+                    <p>Një pasqyrë e performancave dhe prezantimeve muzikore.</p>
+                    <small>Kliko për të parë më shumë.</small>
+                </div>
+            </a>
+        </article>
+    </div>
+</section>
+
+<section class="event-detail">
+    <div class="container">
+        <div class="event-detail-card">
+            <h2 id="detail-title">Zgjidhni një event</h2>
+            <p id="detail-description">Këtu do të shfaqen fotot dhe përshkrimet e eventit të zgjedhur.</p>
+            <div class="detail-image-wrapper">
+                <img id="detail-img" src="images/Kërçova Festë.jpg" alt="Detajet e eventit" />
+            </div>
+            <p id="detail-note"><strong>Shënim:</strong> Ndrysho këtë imazh me fotot e tua ose shto më shumë.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Altrim Azizi</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var eventCards = document.querySelectorAll('.event-card');
+        var detailTitle = document.getElementById('detail-title');
+        var detailDescription = document.getElementById('detail-description');
+        var detailImg = document.getElementById('detail-img');
+        var detailNote = document.getElementById('detail-note');
+
+        var events = {
+            'kerçova': {
+                title: 'Kërçova Festë',
+                description: 'Festë me muzikë, vallëzim dhe traditë nga Kërçova. Shto këtu fotot e eventit tënd.',
+                image: 'images/Kërçova Festë.jpg'
+            },
+            'qifteli': {
+                title: 'Event Qifteli',
+                description: 'Fotot e instrumentit dhe folklorit tradicional shqiptar. Zëvendëso këtë imazh me fotot e tua.',
+                image: 'images/Konaku kercovar lang.png'
+            },
+            'musike': {
+                title: 'Shfaqje Muzikore',
+                description: 'Një pasqyrë e performancave dhe prezantimeve muzikore. Shto fotot e koncertit këtu.',
+                image: 'images/Konaku Kërcovar.png'
+            }
+        };
+
+        function setDetail(eventKey) {
+            var eventData = events[eventKey];
+            if (!eventData) return;
+            detailTitle.textContent = eventData.title;
+            detailDescription.textContent = eventData.description;
+            detailImg.src = eventData.image;
+            detailImg.alt = eventData.title;
+            detailNote.textContent = 'Shënim: Ndrysho këtë imazh me fotot e tua ose shto më shumë';
+
+            eventCards.forEach(function(card) {
+                card.classList.toggle('active', card.dataset.event === eventKey);
+            });
+        }
+
+        eventCards.forEach(function(card) {
+            card.addEventListener('click', function() {
+                setDetail(card.dataset.event);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

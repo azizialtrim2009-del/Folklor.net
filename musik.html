@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qifteli Musik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="modal" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="Schließen">✕</button>
+        <h2 id="modal-title">Reklamë</h2>
+        <p id="modal-description">Festival Folklorike te Kalaja e Uskanës.</p>
+        <div class="modal-image">
+            <img id="modal-img" src="images/Kërçova Festë.jpg" alt="Albanische Musik" />
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="container">
+        <h1>Këngë Folklorike nga Altrim Azizi</h1>
+        <p>Me Grup</p>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content container">
+        <h2>Ndëgjo disa Këngë:</h2>
+        <p>Klicke hier auf einen Song, um ein zufälliges Popup zu sehen.</p>
+
+        <div class="track-list">
+            <article class="track">
+                <h3>Në Ballë Të Arbërit</h3>
+                <audio controls>
+                    <source src="Audio/qifteli.mp3" type="audio/mpeg">
+                    Dein Browser unterstützt kein Audio.
+                </audio>
+            </article>
+
+            <article class="track">
+                <h3>Kënga e Dytë</h3>
+                <audio controls>
+                    <source src="Audio/song2.mp3" type="audio/mpeg">
+                    Dein Browser unterstützt kein Audio.
+                </audio>
+            </article>
+
+            <article class="track">
+                <h3>Kënga e Tretë</h3>
+                <audio controls>
+                    <source src="Audio/song3.mp3" type="audio/mpeg">
+                    Dein Browser unterstützt kein Audio.
+                </audio>
+            </article>
+        </div>
+
+        <a href="index.html" class="btn">⬅ Zurück</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Altrim Azizi</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var modal = document.getElementById('welcome-modal');
+        var closeButton = document.getElementById('modal-close');
+        var modalTitle = document.getElementById('modal-title');
+        var modalDescription = document.getElementById('modal-description');
+        var modalImg = document.getElementById('modal-img');
+        var trackList = document.querySelector('.track-list');
+
+        var popups = [
+            {
+                title: 'Kërçova Festë',
+                description: 'Festival Folklorike te Kalaja e Uskanës.',
+                image: 'images/Kërçova Festë.jpg',
+                alt: 'Festbild aus Kërçova'
+            },
+            {
+                title: 'Traditionelles Qifteli',
+                description: 'Erfahre mehr über das traditionelle Instrument und seine Geschichte.',
+                image: 'images/Oda k. Altrim.png',
+                alt: 'Qifteli Bild'
+            },
+            {
+                title: 'Albanische Bühne',
+                description: 'Ein stimmungsvolles Motiv für deine Musikseite.',
+                image: 'images/Konaku Kërcovar.png',
+                alt: 'Bühnenbild'
+            },
+            {
+                title: 'Bild aus Kërsova',
+                description: 'Ein weiterer Blick auf die Feststimmung und traditionelle Kultur.',
+                image: 'images/Kërçova Festë.jpg',
+                alt: 'Kërçova Festbild'
+            }
+        ];
+
+        var lastIndex = -1;
+
+        function getRandomPopup() {
+            var index = Math.floor(Math.random() * popups.length);
+            if (popups.length > 1 && index === lastIndex) {
+                index = (index + 1) % popups.length;
+            }
+            lastIndex = index;
+            return popups[index];
+        }
+
+        function showRandomPopup() {
+            var popup = getRandomPopup();
+            if (modalTitle) modalTitle.textContent = popup.title;
+            if (modalDescription) modalDescription.textContent = popup.description;
+            if (modalImg) {
+                modalImg.src = popup.image;
+                modalImg.alt = popup.alt;
+            }
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        if (modal) {
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        if (closeButton) {
+            closeButton.addEventListener('click', closeModal);
+        }
+
+        if (trackList) {
+            trackList.addEventListener('click', function(event) {
+                if (event.target.closest('.track')) {
+                    showRandomPopup();
+                }
+            });
+        }
+
+        showRandomPopup();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folklor.net — Video Këngësh Popullore</title>
+    <meta name="description" content="Zbulo dhe ndaj video të këngës dhe folklorit shqiptar.">
+    <link rel="stylesheet" href="folklor.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Faqja kryesore e Folklor.net">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span>Folklor<span class="brand-dot">.net</span></span>
+        </a>
+
+        <label class="search" aria-label="Kërko video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15A6.5 6.5 0 1 1 5 11.5a6.5 6.5 0 0 1 13 0Z"/></svg>
+            <input id="searchInput" type="search" placeholder="Kërko këngë, artistë ose krahinë">
+        </label>
+
+        <button class="upload-button" id="openUpload" type="button">
+            <span class="upload-plus">+</span>
+            Menaxho faqen
+        </button>
+    </header>
+
+    <aside class="sidebar">
+        <nav class="side-nav" aria-label="Navigimi kryesor">
+            <button class="nav-item active" data-filter="all"><span class="nav-icon">⌂</span> Faqja kryesore</button>
+            <button class="nav-item" data-filter="live"><span class="nav-icon">◉</span> Folklor Live</button>
+        </nav>
+
+        <div class="sidebar-section folder-menu">
+            <p class="sidebar-label">Dosjet</p>
+
+            <details open>
+                <summary>Këngë të vjetra</summary>
+                <div class="folder-children">
+                    <details>
+                        <summary>Këngë Gurbeti</summary>
+                        <div class="folder-children"><button class="nav-item" data-filter="gurbeti">Të gjitha</button></div>
+                    </details>
+                    <details>
+                        <summary>Krahina</summary>
+                        <div class="folder-children"><button class="nav-item" data-filter="krahina">Të gjitha</button></div>
+                    </details>
+                    <button class="nav-item" data-filter="kenga-vjetra">Këngë</button>
+                </div>
+            </details>
+
+            <details open>
+                <summary>Këngë Kërçovare</summary>
+                <div class="folder-children" id="videoFolderList">
+                    <button class="nav-item active" data-video-folder="all">Të gjitha</button>
+                    <button class="nav-item" data-filter="kercovar">Videot kryesore</button>
+                </div>
+            </details>
+
+            <details>
+                <summary>Këngë mbas luftës</summary>
+                <div class="folder-children">
+                    <details>
+                        <summary>Këngë Dëshmorëve</summary>
+                        <div class="folder-children"><button class="nav-item" data-filter="deshmorve">Të gjitha</button></div>
+                    </details>
+                </div>
+            </details>
+
+            <details open>
+                <summary>Mbrëmje Folklorike</summary>
+                <div class="folder-children" id="eveningFolderList">
+                    <button class="nav-item active" data-evening-folder="all">Të gjitha</button>
+                </div>
+            </details>
+
+            <button class="nav-item" data-filter="festival"><span class="folder-icon">▧</span> Festivali Folklorik i Kërçovës</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-card welcome-hero" style="background-image: url('../9560967e-c8f6-4e23-bfe0-77218e626bb8.png')">
+            <div class="hero-overlay welcome-overlay">
+                <button class="watch-button" id="openEveningManager" type="button"><span>＋</span> Menaxho galerinë</button>
+            </div>
+        </section>
+
+        <section class="about-card">
+            <p><strong>Rreth mue:</strong> Kjo faqë asht menaxhuar nga Altrim Azizi. Një djalë që e ka folklorin pasion edhe që don ti mbaj kujtimet e mbrëmjeve.</p>
+        </section>
+
+        <section class="content-section folder-showcase">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Kategoritë</p>
+                    <h2>Zgjidh një dosje</h2>
+                </div>
+            </div>
+            <div class="folder-card-grid">
+                <button class="folder-card" type="button" data-open-folder="kenga-vjetra"><span class="folder-card-icon">♫</span><strong>Këngë të vjetra</strong><small>Gurbeti · Krahina · Këngë</small></button>
+                <button class="folder-card" type="button" data-open-folder="kercovar"><span class="folder-card-icon">▣</span><strong>Këngë Kërçovare</strong><small>Videot dhe repertori lokal</small></button>
+                <button class="folder-card" type="button" data-open-folder="deshmorve"><span class="folder-card-icon">✦</span><strong>Këngë mbas luftës</strong><small>Këngë Dëshmorëve</small></button>
+                <button class="folder-card" type="button" data-open-folder="folklor-live"><span class="folder-card-icon">▶</span><strong>Folklor Live</strong><small>Playlista muzikore</small></button>
+                <button class="folder-card" type="button" data-open-evenings><span class="folder-card-icon">▧</span><strong>Mbrëmje Folklorike</strong><small>Foto dhe albumet</small></button>
+                <button class="folder-card" type="button" data-open-folder="festival"><span class="folder-card-icon">◈</span><strong>Festivali Folklorik i Kërçovës</strong><small>Fotografi të festivalit</small></button>
+            </div>
+        </section>
+
+        <section class="live-player" id="livePlayer" hidden>
+            <div class="live-player-info"><span class="live-pulse">●</span><div><p class="eyebrow">Folklor Live 24/7</p><h2 id="liveTrackTitle">Folklor Live • YouTube</h2></div></div>
+            <iframe id="liveYouTube" class="live-youtube" title="Folklor Live 24/7" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <audio id="liveAudio" controls hidden></audio>
+        </section>
+
+        <section class="content-section" id="eveningSection" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">Mbrëmje Folklorike</p><h2 id="eveningGalleryTitle">Të gjitha albumet</h2></div>
+                <button class="text-button" id="openEveningManagerTop" type="button">Shto foto <span>＋</span></button>
+            </div>
+            <div class="gallery-grid" id="eveningGallery"></div>
+        </section>
+
+        <section class="content-section" id="mediaSection" hidden>
+            <div class="section-heading"><div><p class="eyebrow">Biblioteka</p><h2 id="mediaTitle">Këngë dhe video</h2></div></div>
+            <div class="video-grid" id="videoGrid"></div>
+        </section>
+    </main>
+
+    <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <div class="modal-backdrop" data-close-modal></div>
+        <form class="upload-panel" id="uploadForm">
+            <button class="modal-close" type="button" data-close-modal aria-label="Mbyll">×</button>
+            <p class="eyebrow">Ndaj kulturën tënde</p>
+            <h2 id="uploadTitle">Ngarko një video muzikore</h2>
+
+            <label class="file-drop" id="fileDrop">
+                <input id="videoFile" type="file" accept="video/*,audio/*" required>
+                <span class="file-icon">↑</span>
+                <strong>Zgjidh një këngë ose video</strong>
+                <small>MP4, MOV, WebM, MP3 ose WAV · Maksimumi 250 MB</small>
+            </label>
+
+            <label class="field"><span>Titulli i videos</span><input id="videoTitle" type="text" placeholder="Shkruaj një titull" required></label>
+            <label class="field"><span>Artisti ose interpretuesi</span><input id="videoArtist" type="text" placeholder="Emri i interpretuesit" required></label>
+
+            <label class="field"><span>Kategoria</span>
+                <select id="videoCategory">
+                    <option value="kenga-vjetra">Këngë të vjetra</option>
+                    <option value="gurbeti">Këngë Gurbeti</option>
+                    <option value="krahina">Krahina</option>
+                    <option value="kercovar">Këngë Kërçovare</option>
+                    <option value="deshmorve">Këngë Dëshmorëve</option>
+                    <option value="folklor-live">Folklor Live</option>
+                </select>
+            </label>
+
+            <label class="field"><span>Video-nëndosja</span><input id="videoFolderName" type="text" placeholder="P.sh. Dasma, Festivali, Koncerti"></label>
+
+            <button class="submit-button" type="submit">Publiko videon</button>
+        </form>
+    </div>
+
+    <div class="modal" id="eveningModal" role="dialog" aria-modal="true" aria-labelledby="eveningModalTitle">
+        <div class="modal-backdrop" data-close-evening></div>
+        <div class="upload-panel evening-panel">
+            <button class="modal-close" type="button" data-close-evening aria-label="Mbyll">×</button>
+            <p class="eyebrow">Mbrëmje Folklorike</p>
+            <h2 id="eveningModalTitle">Menaxho galerinë</h2>
+
+            <label class="field"><span>Emri i albumit / nëndosjes</span><input id="newEveningFolder" type="text" placeholder="P.sh. Mbrëmja e qiftelisë"></label>
+            <button class="secondary-button" id="createEveningFolder" type="button">Krijo nëndosje</button>
+
+            <label class="field"><span>Zgjidh albumin</span>
+                <select id="eveningFolderSelect"></select>
+            </label>
+
+            <label class="file-drop gallery-drop">
+                <input id="eveningFiles" type="file" accept="image/*" multiple>
+                <span class="file-icon">＋</span>
+                <strong>Shto foto në album</strong>
+                <small>JPG, PNG ose WebP · Mund të zgjedhësh disa foto</small>
+            </label>
+            <button class="submit-button" id="uploadEveningFiles" type="button">Publiko fotot</button>
+        </div>
+    </div>
+
+    <div class="modal media-viewer-modal" id="mediaViewer" role="dialog" aria-modal="true" aria-label="Shikimi i medias">
+        <div class="media-viewer-backdrop" data-close-viewer></div>
+        <div class="media-viewer-panel">
+            <button class="media-viewer-close" type="button" data-close-viewer aria-label="Mbyll">×</button>
+            <button class="viewer-arrow viewer-arrow-left" id="viewerPrevious" type="button" aria-label="Fotoja e mëparshme">‹</button>
+            <div id="mediaViewerContent"></div>
+            <button class="viewer-arrow viewer-arrow-right" id="viewerNext" type="button" aria-label="Fotoja tjetër">›</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="folklor.js"></script>
+</body>
+</html>
